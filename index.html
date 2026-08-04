@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guptsons Furniture | Premium Furniture Store in Aligarh</title>
+    <meta name="description" content="Guptsons Furniture is a premium furniture store in Aligarh offering modern, classic, and custom wooden furniture for homes and offices.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --walnut-brown: #4B3621;
+            --cream-white: #FAF9F6;
+            --beige: #E6D5B8;
+            --dark-charcoal: #222222;
+            --gold: #C5A059;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-charcoal);
+            background-color: var(--cream-white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--walnut-brown);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background-color: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .btn-gold:hover {
+            background-color: var(--walnut-brown);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-gold {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+            background: transparent;
+        }
+        .btn-outline-gold:hover {
+            background-color: var(--gold);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(250, 249, 246, 0.95) !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--walnut-brown) !important;
+        }
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin: 0 10px;
+            color: var(--dark-charcoal) !important;
+            transition: var(--transition);
+        }
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-top: -76px; /* Offset navbar height */
+        }
+        .hero-content {
+            color: #fff;
+            z-index: 2;
+        }
+        .hero h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .floating-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+        .badge-1 { top: 30%; right: 10%; animation-delay: 0s; }
+        .badge-2 { bottom: 20%; left: 10%; animation-delay: 1s; }
+        .badge-3 { bottom: 30%; right: 15%; animation-delay: 2s; }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Category & Product Cards */
+        .premium-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            height: 100%;
+            border: none;
+        }
+        .premium-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        .card-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .premium-card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+        .wishlist-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-charcoal);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 2;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .wishlist-icon:hover {
+            color: #e74c3c;
+        }
+
+        /* Custom Furniture Banner */
+        .custom-banner {
+            background: linear-gradient(rgba(75, 54, 33, 0.8), rgba(75, 54, 33, 0.8)), url('https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            padding: 100px 0;
+            color: #fff;
+            text-align: center;
+        }
+        .custom-banner h2 {
+            color: #fff;
+        }
+
+        /* Icon Cards (Why Choose Us) */
+        .icon-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            height: 100%;
+        }
+        .icon-card:hover {
+            background: var(--walnut-brown);
+            color: #fff;
+        }
+        .icon-card:hover h4 {
+            color: #fff;
+        }
+        .icon-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* Masonry Gallery */
+        .gallery-wrapper {
+            column-count: 1;
+            column-gap: 20px;
+        }
+        @media (min-width: 768px) {
+            .gallery-wrapper { column-count: 2; }
+        }
+        @media (min-width: 992px) {
+            .gallery-wrapper { column-count: 3; }
+        }
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            transition: transform 0.5s;
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Process Steps */
+        .process-step {
+            position: relative;
+            text-align: center;
+            padding: 20px;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            font-family: var(--font-heading);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Reviews Slider */
+        .review-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin: 15px;
+            text-align: center;
+        }
+        .stars {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+
+        /* Stats */
+        .stats-section {
+            background-color: var(--walnut-brown);
+            color: #fff;
+            padding: 60px 0;
+        }
+        .stats-section h3 {
+            color: var(--gold);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Accordion Customization */
+        .accordion-button:not(.collapsed) {
+            background-color: var(--beige);
+            color: var(--walnut-brown);
+            box-shadow: none;
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(0,0,0,0.125);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-charcoal);
+            color: #fff;
+            padding: 70px 0 30px;
+        }
+        .footer h4 {
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+        .footer ul li {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+        .footer ul li a {
+            color: #ccc;
+            transition: var(--transition);
+        }
+        .footer ul li a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        /* Floating Buttons */
+        .floating-wa, .floating-call {
+            position: fixed;
+            bottom: 90px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: var(--transition);
+        }
+        .floating-wa {
+            right: 20px;
+            background-color: #25D366;
+        }
+        .floating-call {
+            left: 20px;
+            background-color: var(--gold);
+        }
+        .floating-wa:hover, .floating-call:hover {
+            transform: scale(1.1);
+            color: #fff;
+        }
+
+        /* Mobile Bottom Nav */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        .mobile-nav-item {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--dark-charcoal);
+        }
+        .mobile-nav-item i {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+            color: var(--walnut-brown);
+        }
+        .mobile-nav-item.active i {
+            color: var(--gold);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .floating-badge { display: none; } /* Hide badges on small screens for cleaner look */
+            .mobile-bottom-nav { display: flex; justify-content: space-around; }
+            body { padding-bottom: 60px; } /* Space for bottom nav */
+            .floating-wa, .floating-call { bottom: 80px; width: 45px; height: 45px; font-size: 22px;}
+            .section-title h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fa-solid fa-couch me-2" style="color: var(--gold);"></i>Guptsons</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="fa-solid fa-bars fs-3 text-dark"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#categories">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#custom">Custom Furniture</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-none d-lg-block">
+                    <a href="tel:+919410644330" class="btn btn-outline-gold me-2"><i class="fa-solid fa-phone me-2"></i>Call Now</a>
+                    <a href="https://wa.me/919410644330" class="btn btn-gold"><i class="fa-brands fa-whatsapp me-2"></i>WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container text-center text-md-start">
+            <div class="row">
+                <div class="col-lg-8 hero-content" data-aos="fade-up">
+                    <h1>Crafting Beautiful Furniture<br>For Beautiful Homes</h1>
+                    <p>Premium Furniture Store in Aligarh with Modern, Classic and Custom Furniture Collections.</p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start">
+                        <a href="#categories" class="btn btn-gold btn-lg">Explore Collection</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg glass-dark">Get Free Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Badges -->
+        <div class="floating-badge badge-1 d-none d-md-flex">
+            <i class="fa-solid fa-star text-warning"></i> 4.4 Google Rating
+        </div>
+        <div class="floating-badge badge-2 d-none d-md-flex">
+            <i class="fa-solid fa-truck"></i> Home Delivery
+        </div>
+        <div class="floating-badge badge-3 d-none d-md-flex">
+            <i class="fa-solid fa-hammer"></i> Custom Furniture
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-5 my-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" alt="Showroom" class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <h5 style="color: var(--gold);">Welcome to Guptsons</h5>
+                    <h2 class="mb-4">Your Trusted Furniture Partner in Aligarh</h2>
+                    <p class="text-muted mb-4">At Guptsons Furniture, we believe that every home deserves furniture that perfectly balances aesthetics, comfort, and durability. Located in the heart of Aligarh, we offer a curated selection of premium wooden and modern furniture for homes and offices.</p>
+                    
+                    <div class="row g-4 mt-2">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-light p-3 rounded-circle"><i class="fa-solid fa-crown text-warning fs-4"></i></div>
+                                <h6 class="mb-0 fw-bold">Premium Quality</h6>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-light p-3 rounded-circle"><i class="fa-solid fa-tags text-warning fs-4"></i></div>
+                                <h6 class="mb-0 fw-bold">Affordable Pricing</h6>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-light p-3 rounded-circle"><i class="fa-solid fa-couch text-warning fs-4"></i></div>
+                                <h6 class="mb-0 fw-bold">Custom Designs</h6>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-light p-3 rounded-circle"><i class="fa-solid fa-truck-fast text-warning fs-4"></i></div>
+                                <h6 class="mb-0 fw-bold">Home Delivery</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section id="categories" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Featured Categories</h2>
+                <p>Explore our wide range of premium furniture tailored for every corner of your home.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Category 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="premium-card card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=600&q=80" alt="Luxury Sofas">
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title h5">Luxury Sofas</h4>
+                            <p class="text-muted small">Elegant & comfortable seating.</p>
+                            <a href="#" class="text-decoration-none fw-bold" style="color: var(--gold);">View Details <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Category 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="premium-card card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80" alt="Wooden Beds">
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title h5">Wooden Beds</h4>
+                            <p class="text-muted small">Solid wood king & queen beds.</p>
+                            <a href="#" class="text-decoration-none fw-bold" style="color: var(--gold);">View Details <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Category 3 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="premium-card card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1615876234886-fd1a88c44a89?auto=format&fit=crop&w=600&q=80" alt="Dining Tables">
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title h5">Dining Sets</h4>
+                            <p class="text-muted small">Create memories over meals.</p>
+                            <a href="#" class="text-decoration-none fw-bold" style="color: var(--gold);">View Details <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Category 4 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="premium-card card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=600&q=80" alt="Wardrobes">
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title h5">Designer Wardrobes</h4>
+                            <p class="text-muted small">Spacious & stylish storage.</p>
+                            <a href="#" class="text-decoration-none fw-bold" style="color: var(--gold);">View Details <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Category 5 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="premium-card card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=600&q=80" alt="TV Units">
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title h5">TV Units</h4>
+                            <p class="text-muted small">Modern entertainment centers.</p>
+                            <a href="#" class="text-decoration-none fw-bold" style="color: var(--gold);">View Details <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Category 6 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="premium-card card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80" alt="Office Furniture">
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title h5">Office Furniture</h4>
+                            <p class="text-muted small">Ergonomic tables and chairs.</p>
+                            <a href="#" class="text-decoration-none fw-bold" style="color: var(--gold);">View Details <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Furniture Banner -->
+    <section id="custom" class="custom-banner my-5">
+        <div class="container glass-dark p-5 rounded-4" data-aos="zoom-in">
+            <h2 class="mb-4">Bring Your Dream Furniture to Life</h2>
+            <p class="lead mb-4 mx-auto" style="max-width: 700px;">We specialize in customizing furniture to match your specific taste. Choose your preferred Size, Color, Wood Finish, Fabric, and Design to fit your Budget perfectly.</p>
+            <a href="#contact" class="btn btn-gold btn-lg">Request Custom Design</a>
+        </div>
+    </section>
+
+    <!-- Best Sellers Slider -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Best Sellers</h2>
+                <p>Discover our most loved pieces favored by customers across Aligarh.</p>
+            </div>
+
+            <!-- Swiper -->
+            <div class="swiper bestSellerSwiper pb-5" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <!-- Product 1 -->
+                    <div class="swiper-slide">
+                        <div class="premium-card card">
+                            <div class="wishlist-icon"><i class="fa-regular fa-heart"></i></div>
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1550226891-ef816aed4a98?auto=format&fit=crop&w=600&q=80" alt="Sofa">
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="card-title">Velvet Chester Sofa</h5>
+                                <p class="text-muted small mb-2">Living Room</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <h5 class="mb-0" style="color: var(--walnut-brown);">₹45,000</h5>
+                                    <button class="btn btn-sm btn-outline-dark rounded-pill px-3">Request Quote</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="swiper-slide">
+                        <div class="premium-card card">
+                            <div class="wishlist-icon"><i class="fa-regular fa-heart"></i></div>
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&w=600&q=80" alt="Bed">
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="card-title">Teak Wood King Bed</h5>
+                                <p class="text-muted small mb-2">Bedroom</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <h5 class="mb-0" style="color: var(--walnut-brown);">₹38,500</h5>
+                                    <button class="btn btn-sm btn-outline-dark rounded-pill px-3">Request Quote</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="swiper-slide">
+                        <div class="premium-card card">
+                            <div class="wishlist-icon"><i class="fa-regular fa-heart"></i></div>
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=600&q=80" alt="Table">
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="card-title">Glass Top Center Table</h5>
+                                <p class="text-muted small mb-2">Living Room</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <h5 class="mb-0" style="color: var(--walnut-brown);">₹12,000</h5>
+                                    <button class="btn btn-sm btn-outline-dark rounded-pill px-3">Request Quote</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="swiper-slide">
+                        <div class="premium-card card">
+                            <div class="wishlist-icon"><i class="fa-regular fa-heart"></i></div>
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=600&q=80" alt="Wardrobe">
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="card-title">Sliding Door Wardrobe</h5>
+                                <p class="text-muted small mb-2">Bedroom</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <h5 class="mb-0" style="color: var(--walnut-brown);">₹52,000</h5>
+                                    <button class="btn btn-sm btn-outline-dark rounded-pill px-3">Request Quote</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Why Choose Guptsons?</h2>
+                <p>We pride ourselves on delivering excellence and building lasting relationships.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="icon-card">
+                        <i class="fa-solid fa-gem"></i>
+                        <h4 class="h5">Premium Quality</h4>
+                        <p class="small mb-0 text-muted d-none d-md-block">Finest materials used.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="icon-card">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <h4 class="h5">Affordable Pricing</h4>
+                        <p class="small mb-0 text-muted d-none d-md-block">Luxury within reach.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="icon-card">
+                        <i class="fa-solid fa-hammer"></i>
+                        <h4 class="h5">Experienced Craftsmen</h4>
+                        <p class="small mb-0 text-muted d-none d-md-block">Skilled artistry.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="icon-card">
+                        <i class="fa-solid fa-truck"></i>
+                        <h4 class="h5">Home Delivery</h4>
+                        <p class="small mb-0 text-muted d-none d-md-block">Safe and timely.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Furniture Gallery -->
+    <section id="gallery" class="py-5">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Gallery</h2>
+                <p>Get inspired by our collection of beautifully designed spaces and furniture pieces.</p>
+            </div>
+            
+            <div class="gallery-wrapper" data-aos="fade-up">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=600&q=80" alt="Living Room">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass text-white fs-3"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=600&q=80" alt="Sofa">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass text-white fs-3"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Bedroom">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass text-white fs-3"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=600&q=80" alt="Dining">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass text-white fs-3"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80" alt="Wooden Decor">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass text-white fs-3"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>How It Works</h2>
+                <p>Our simple 6-step process to get your perfect furniture.</p>
+            </div>
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number">1</div>
+                    <h5 class="fs-6 fw-bold">Consultation</h5>
+                </div>
+                <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number">2</div>
+                    <h5 class="fs-6 fw-bold">Design Selection</h5>
+                </div>
+                <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-number">3</div>
+                    <h5 class="fs-6 fw-bold">Manufacturing</h5>
+                </div>
+                <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="400">
+                    <div class="step-number">4</div>
+                    <h5 class="fs-6 fw-bold">Quality Check</h5>
+                </div>
+                <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="step-number">5</div>
+                    <h5 class="fs-6 fw-bold">Delivery</h5>
+                </div>
+                <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="600">
+                    <div class="step-number">6</div>
+                    <h5 class="fs-6 fw-bold">Installation</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section text-center">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3" data-aos="fade-up">
+                    <h3 class="counter" data-target="500">0</h3>
+                    <p class="mb-0">Happy Customers</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="counter" data-target="1000">0</h3>
+                    <p class="mb-0">Furniture Delivered</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="counter" data-target="50">0</h3>
+                    <p class="mb-0">Furniture Designs</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <h3>4.4<i class="fa-solid fa-star fs-5 ms-1" style="color: #f1c40f;"></i></h3>
+                    <p class="mb-0">Google Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Customer Reviews</h2>
+                <p>Read what our happy clients in Aligarh have to say about us.</p>
+                <div class="d-inline-flex align-items-center bg-light px-4 py-2 rounded-pill mt-2 border">
+                    <span class="fw-bold me-2">Overall Rating: 4.4</span>
+                    <div class="stars mb-0">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper reviewSwiper pb-5" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="fst-italic">"Furniture quality is excellent. I bought a sofa set and it's extremely comfortable and looks premium."</p>
+                            <h6 class="mb-0 fw-bold">- Rahul S.</h6>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="fst-italic">"Best quality furniture in Aligarh. The custom wardrobe they made perfectly fit my room's aesthetics."</p>
+                            <h6 class="mb-0 fw-bold">- Priya G.</h6>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="fst-italic">"Loved the overall experience. Affordable pricing without compromising on the luxury feel. Highly recommended!"</p>
+                            <h6 class="mb-0 fw-bold">- Aman K.</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Do you make custom furniture?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Yes, we specialize in custom furniture. You can choose the design, material, size, and finish, and our expert craftsmen will build it to your exact specifications.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Do you provide delivery?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Yes, we offer safe and timely home delivery services for all our furniture pieces across Aligarh and surrounding areas.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Can I order by WhatsApp?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Absolutely! You can share your requirements or inspiration pictures with us on WhatsApp at +91 94106 44330, and our team will assist you with quotes and placing the order.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    What wood do you use?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    We use high-quality, seasoned wood including Teak, Sheesham (Rosewood), and premium engineered wood depending on the product and your preference.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <h2 class="mb-4">Get in Touch</h2>
+                    <p class="text-muted mb-4">Visit our showroom or reach out to us for any inquiries, custom quotes, or home delivery details.</p>
+                    
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="bg-light p-3 rounded-circle me-3 text-center" style="width: 50px;"><i class="fa-solid fa-location-dot text-warning"></i></div>
+                        <div>
+                            <h5 class="mb-1">Address</h5>
+                            <p class="text-muted mb-0">Gandhi Marg, Sarai Hakeem,<br>Aligarh, Uttar Pradesh - 202001</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="bg-light p-3 rounded-circle me-3 text-center" style="width: 50px;"><i class="fa-solid fa-phone text-warning"></i></div>
+                        <div>
+                            <h5 class="mb-1">Phone</h5>
+                            <p class="text-muted mb-0">+91 94106 44330</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="bg-light p-3 rounded-circle me-3 text-center" style="width: 50px;"><i class="fa-solid fa-clock text-warning"></i></div>
+                        <div>
+                            <h5 class="mb-1">Business Hours</h5>
+                            <p class="text-muted mb-0">Open Daily until 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                        <h4 class="mb-4">Request a Free Quote</h4>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control form-control-lg bg-light border-0" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control form-control-lg bg-light border-0" placeholder="Phone Number" required>
+                                </div>
+                                <div class="col-12">
+                                    <select class="form-select form-select-lg bg-light border-0">
+                                        <option selected disabled>Furniture Requirement</option>
+                                        <option>Sofa Set</option>
+                                        <option>Bed / Bedroom Set</option>
+                                        <option>Dining Table</option>
+                                        <option>Wardrobe / Modular</option>
+                                        <option>Office Furniture</option>
+                                        <option>Custom Request</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control form-control-lg bg-light border-0" rows="4" placeholder="Your Message or Details"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-gold btn-lg w-100">Send Inquiry</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="py-5" style="background-color: var(--walnut-brown);">
+        <div class="container text-center text-white" data-aos="zoom-in">
+            <h2 class="text-white mb-4">Let's Build Your Dream Home Together</h2>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="tel:+919410644330" class="btn btn-outline-light btn-lg rounded-pill px-4"><i class="fa-solid fa-phone me-2"></i>Call Now</a>
+                <a href="https://wa.me/919410644330" class="btn btn-gold btn-lg rounded-pill px-4"><i class="fa-brands fa-whatsapp me-2"></i>WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h3 class="text-white mb-3" style="font-family: var(--font-heading);"><i class="fa-solid fa-couch me-2" style="color: var(--gold);"></i>Guptsons</h3>
+                    <p class="text-muted pe-lg-4">Crafting beautiful furniture for beautiful homes in Aligarh. We combine modern design with classic durability.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-google"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h4>Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4>Categories</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Luxury Sofas</a></li>
+                        <li><a href="#">Wooden Beds</a></li>
+                        <li><a href="#">Dining Tables</a></li>
+                        <li><a href="#">Wardrobes & Storage</a></li>
+                        <li><a href="#">Office Furniture</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4>Contact Us</h4>
+                    <ul class="list-unstyled text-muted">
+                        <li><i class="fa-solid fa-location-dot me-2 text-warning"></i> Gandhi Marg, Sarai Hakeem, Aligarh 202001</li>
+                        <li><i class="fa-solid fa-phone me-2 text-warning"></i> +91 94106 44330</li>
+                        <li><i class="fa-solid fa-clock me-2 text-warning"></i> Open Daily till 8 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-muted small pt-3">
+                &copy; 2026 Guptsons Furniture. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons (Hidden on very small screens to avoid overlap with bottom nav) -->
+    <a href="https://wa.me/919410644330" class="floating-wa d-none d-md-flex" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="tel:+919410644330" class="floating-call d-none d-md-flex"><i class="fa-solid fa-phone"></i></a>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+        <a href="#home" class="mobile-nav-item active text-decoration-none">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+        <a href="#categories" class="mobile-nav-item text-decoration-none">
+            <i class="fa-solid fa-layer-group"></i>
+            Products
+        </a>
+        <a href="tel:+919410644330" class="mobile-nav-item text-decoration-none">
+            <i class="fa-solid fa-phone"></i>
+            Call
+        </a>
+        <a href="https://wa.me/919410644330" class="mobile-nav-item text-decoration-none">
+            <i class="fa-brands fa-whatsapp text-success"></i>
+            WhatsApp
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <script>
+        // Initialize AOS Animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+
+        // Initialize Best Sellers Swiper
+        var swiper = new Swiper(".bestSellerSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                576: { slidesPerView: 2, spaceBetween: 20 },
+                768: { slidesPerView: 3, spaceBetween: 30 },
+                1024: { slidesPerView: 4, spaceBetween: 30 },
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            }
+        });
+
+        // Initialize Reviews Swiper
+        var reviewSwiper = new Swiper(".reviewSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: { slidesPerView: 2, spaceBetween: 30 },
+                992: { slidesPerView: 3, spaceBetween: 30 },
+            },
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            }
+        });
+
+        // Stats Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target + (target > 50 ? "+" : "");
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Intersection Observer for Counters
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                animateCounters();
+                observer.disconnect();
+            }
+        });
+        
+        if(document.querySelector('.stats-section')) {
+            observer.observe(document.querySelector('.stats-section'));
+        }
+
+        // Mobile Nav Active State
+        const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+        mobileNavItems.forEach(item => {
+            item.addEventListener('click', () => {
+                mobileNavItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
